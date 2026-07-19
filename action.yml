@@ -1,0 +1,28 @@
+name: "Design Token Audit"
+description: "Flags hardcoded colors/spacing in changed CSS/SCSS files that should be design tokens"
+author: "aiuxmasters"
+branding:
+  icon: "eye"
+  color: "purple"
+
+inputs:
+  github-token:
+    description: "Token used to list changed files on the pull request"
+    required: true
+    default: ${{ github.token }}
+  extensions:
+    description: "Comma-separated file extensions to scan"
+    required: false
+    default: ".css,.scss"
+  fail-on-violation:
+    description: "Fail the action if any hardcoded design values are found"
+    required: false
+    default: "false"
+
+outputs:
+  violation-count:
+    description: "Number of hardcoded design values found"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
